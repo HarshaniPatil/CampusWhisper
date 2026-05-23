@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Whisper | Anonymous Student Secrets & Confessions</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-indigo">
+    <!-- Interactive Background Particles -->
+    <canvas id="bg-particles"></canvas>
+
+    <!-- Toast System -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Header Navigation -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo-area" id="nav-logo">
+                <svg class="logo-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="10" r="1.5" fill="currentColor"></circle>
+                    <path d="M8 10h.01"></path>
+                    <path d="M16 10h.01"></path>
+                </svg>
+                <span class="logo-text">Campus <span class="accent-text">Whisper</span></span>
+            </div>
+
+            <!-- Header Widgets (Notifications & Profile) -->
+            <div class="header-widgets">
+                <!-- Live Online Counter Widget -->
+                <div class="header-widget online-widget">
+                    <span class="online-pulse-dot"></span>
+                    <span id="stat-count-online">--</span> online
+                </div>
+
+                <!-- Notification Bell -->
+                <div class="header-widget notification-widget" id="header-notification-btn">
+                    <button class="widget-btn" aria-label="Notifications" id="notification-bell-icon-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        <span class="unread-badge hidden" id="notification-unread-count">0</span>
+                    </button>
+                    <!-- Glassmorphic Notifications Dropdown -->
+                    <div class="notifications-dropdown hidden" id="notifications-dropdown">
+                        <div class="dropdown-header">
+                            <h4>Notifications</h4>
+                            <button id="mark-all-read-btn">Mark all read</button>
+                        </div>
+                        <div class="dropdown-body" id="notifications-list">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Profile Button -->
+                <div class="header-widget user-profile-widget" id="header-profile-btn">
+                    <button class="profile-btn-nav" id="profile-avatar-nav-container">
+                        <img src="" alt="Avatar" class="avatar-sm" id="user-avatar-img-nav" style="display:none;">
+                        <span class="avatar-fallback-nav" id="user-avatar-fallback-nav">👤</span>
+                        <span class="user-name-nav" id="user-name-span-nav">Login</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hamburger Button for Mobile -->
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- Navigation Links -->
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active" data-target="home">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    <span>Home</span>
+                </a>
+                <a href="#feed" class="nav-link" data-target="feed">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                    <span>Whispers</span>
+                </a>
+                <a href="#exam-hub" class="nav-link" data-target="exam-hub">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    <span>Exam Hub</span>
+                </a>
+                <a href="#prof-info" class="nav-link" data-target="prof-info">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    <span>Professor Info</span>
+                </a>
+                <a href="#canteen" class="nav-link" data-target="canteen">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+                    <span>Canteen Corner</span>
+                </a>
+                <a href="#updates" class="nav-link" data-target="updates">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    <span>Campus Updates</span>
+                </a>
+                <a href="#resources" class="nav-link" data-target="resources">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                    <span>Resource Library</span>
+                </a>
+                <a href="#stats" class="nav-link" data-target="stats">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    <span>Stats</span>
+                </a>
+                <a href="#safety" class="nav-link" data-target="safety">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <span>Safety</span>
+                </a>
+                <a href="#admin" class="nav-link" data-target="admin" id="nav-admin-link">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <span>Admin</span>
+                </a>
+                <a href="#settings" class="nav-link" data-target="settings">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    <span>Settings</span>
+                </a>
+                <a href="#about" class="nav-link" data-target="about">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    <span>About</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="app-main-content">
+
+        <!-- ================= HOME SECTION ================= -->
+        <section id="section-home" class="view-section active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <span class="hero-badge">📢 Fully Anonymous & Peer Moderated</span>
+                    <h1 class="hero-title">Campus <span class="gradient-text">Whisper</span></h1>
+                    <p class="hero-tagline">Speak freely. Stay anonymous. Let your campus hear it.</p>
+                    <p class="hero-description">An anonymous campus utility and social platform where students can share whispers, access exam resources, explore professor info, check canteen updates, and stay connected with campus life.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="navigateTo('create')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            Start Whispering
+                        </button>
+                        <button class="btn btn-secondary" onclick="navigateTo('feed')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                            Explore Feed
+                        </button>
+                        <button class="btn btn-secondary" onclick="navigateTo('trending')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 6l-9.5 9.5-5-5L1 18"></path><polyline points="17 6 23 6 23 12"></polyline></svg>
+                            View Trending
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image-wrapper">
+                    <!-- Glassmorphism Card Stack mockup -->
+                    <div class="mock-card-stack">
+                        <div class="mock-card card-gradient-1">
+                            <span class="mock-tag">#Crushes</span>
+                            <p class="mock-text">"To the guy in the library reading 'Dune' with the black laptop... I've been stealing glances at you for three weeks. Please say hi."</p>
+                            <div class="mock-footer">
+                                <span>🤫 5 minutes ago</span>
+                                <span>🔥 84 upvotes</span>
+                            </div>
+                        </div>
+                        <div class="mock-card card-gradient-2">
+                            <span class="mock-tag">#Exams</span>
+                            <p class="mock-text">"Professor Davies hinted that Chapter 7 won't be on the final, but his exam review slides have 15 questions about it. Help! 😭"</p>
+                            <div class="mock-footer">
+                                <span>🤫 42 minutes ago</span>
+                                <span>🔥 39 upvotes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Overview Row -->
+            <div class="home-stats-bar">
+                <div class="stat-card">
+                    <h3 id="stat-home-posts">--</h3>
+                    <p>Total Posts</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="stat-home-reactions">--</h3>
+                    <p>Total Reactions</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="stat-home-trending">--</h3>
+                    <p>Trending Whispers</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="stat-home-categories">--</h3>
+                    <p>Active Categories</p>
+                </div>
+            </div>
+
+            <!-- Feature highlights -->
+            <div class="features-grid">
+                <div class="feature-box">
+                    <div class="feature-icon bg-violet">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h4>100% Anonymous</h4>
+                    <p>No account, no tracking. We don't record your IP or user details. Your secrets are completely safe.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon bg-pink">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path></svg>
+                    </div>
+                    <h4>Categorized Feed</h4>
+                    <p>Filter confessions by tags like #Crushes, #Academic, #Exams, #Professors, and #General.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon bg-teal">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    </div>
+                    <h4>Active Interactions</h4>
+                    <p>Upvote the posts you vibe with, downvote spam, and write anonymous comments to share advice.</p>
+                </div>
+            </div>
+
+            <!-- Trending preview segment -->
+            <div class="home-trending-preview">
+                <div class="section-title-row">
+                    <h2>🔥 Hot Whispers Right Now</h2>
+                    <button class="btn btn-text" onclick="navigateTo('trending')">
+                        See All Trending
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                </div>
+                <div id="home-trending-grid" class="whisper-grid">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CREATE SECTION ================= -->
+        <section id="section-create" class="view-section">
+            <div class="create-layout">
+                <div class="create-card-area">
+                    <h2 class="section-title">Whisper into the Void</h2>
+                    <p class="section-subtitle">Let it out! Your post will be immediately visible on the feed completely anonymously.</p>
+
+                    <form id="create-whisper-form" class="create-form">
+                        <!-- Form Type Tab Switches -->
+                        <div class="form-type-tabs">
+                            <button type="button" class="form-type-tab active" id="form-type-text-btn">✍️ Text Whisper</button>
+                            <button type="button" class="form-type-tab" id="form-type-poll-btn">📊 Anonymous Poll</button>
+                        </div>
+
+                        <!-- Customization controls -->
+                        <div class="form-group">
+                            <label>1. Select Card Gradient Background</label>
+                            <div class="bg-selector" id="bg-selector">
+                                <button type="button" class="bg-btn gradient-opt-0 active" data-index="0"></button>
+                                <button type="button" class="bg-btn gradient-opt-1" data-index="1"></button>
+                                <button type="button" class="bg-btn gradient-opt-2" data-index="2"></button>
+                                <button type="button" class="bg-btn gradient-opt-3" data-index="3"></button>
+                                <button type="button" class="bg-btn gradient-opt-4" data-index="4"></button>
+                                <button type="button" class="bg-btn gradient-opt-5" data-index="5"></button>
+                            </div>
+                        </div>
+
+                        <!-- Tag Pills selection -->
+                        <div class="form-group">
+                            <label>2. Choose Tag / Category</label>
+                            <div class="tag-selector" id="tag-selector">
+                                <button type="button" class="tag-pill active" data-tag="Confessions">💬 Confessions</button>
+                                <button type="button" class="tag-pill" data-tag="Crushes">💖 Crushes</button>
+                                <button type="button" class="tag-pill" data-tag="Academic">📚 Academic</button>
+                                <button type="button" class="tag-pill" data-tag="Exams">📝 Exams</button>
+                                <button type="button" class="tag-pill" data-tag="Professors">👨‍🏫 Professors</button>
+                                <button type="button" class="tag-pill" data-tag="Clubs">🎭 Clubs</button>
+                                <button type="button" class="tag-pill" data-tag="General">🍃 General</button>
+                            </div>
+                        </div>
+
+                        <!-- Alias options -->
+                        <div class="form-group">
+                            <label for="whisper-alias">3. Display Alias (Optional)</label>
+                            <input type="text" id="whisper-alias" placeholder="e.g., ConfusedFreshman, LibraryLurker (Defaults to Anonymous)" maxlength="20">
+                        </div>
+
+                        <!-- Content textarea -->
+                        <div class="form-group">
+                            <label for="whisper-content" id="content-field-label">4. Write Your Whisper</label>
+                            <div class="textarea-wrapper">
+                                <textarea id="whisper-content" rows="6" maxlength="280" placeholder="Type your anonymous whisper here... (Max 280 characters)" required></textarea>
+                                <div class="textarea-footer">
+                                    <span id="char-counter">0 / 280</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Poll options panel (hidden by default) -->
+                        <div class="form-group hidden" id="poll-options-block">
+                            <label>5. Add Poll Options (2 to 4 choices)</label>
+                            <div class="poll-inputs-container">
+                                <input type="text" id="poll-option-1" class="poll-option-input" placeholder="Option 1 (e.g. Yes!)" maxlength="30">
+                                <input type="text" id="poll-option-2" class="poll-option-input" placeholder="Option 2 (e.g. No way)" maxlength="30">
+                                <input type="text" id="poll-option-3" class="poll-option-input" placeholder="Option 3 (Optional)" maxlength="30">
+                                <input type="text" id="poll-option-4" class="poll-option-input" placeholder="Option 4 (Optional)" maxlength="30">
+                            </div>
+                        </div>
+
+                        <!-- Safe terms checkbox -->
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="guidelines-check" required>
+                            <label for="guidelines-check">I promise to keep it respectful. No doxxing, harassment, or direct hate speech. <a href="#safety" onclick="navigateTo('safety')">Read Safety Rules</a>.</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block" id="submit-whisper-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                            Whisper Anonymously
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Card Live Preview Panel -->
+                <div class="create-preview-area">
+                    <h3>Live Card Preview</h3>
+                    <div id="live-card-preview" class="whisper-card card-gradient-0">
+                        <div class="card-header">
+                            <span class="card-tag">#Confessions</span>
+                            <span class="card-alias">Anonymous</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="preview-text">Start typing to see your whisper preview here...</p>
+                        </div>
+                        <div class="card-footer-info">
+                            <span class="card-time">🤫 Just now</span>
+                            <div class="card-actions-mock">
+                                <span>🔥 0</span>
+                                <span>💬 0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Moderator Assistant Panel -->
+                    <div class="ai-moderator-panel" id="ai-mod-panel">
+                        <div class="ai-panel-header">
+                            <span class="ai-sparkle">✨</span>
+                            <h4>AI Safety & Sentiment Assistant</h4>
+                        </div>
+                        <div class="ai-panel-body">
+                            <div class="ai-metrics-grid">
+                                <div class="ai-metric-box">
+                                    <span class="metric-label">Detected Mood</span>
+                                    <span class="metric-val" id="ai-detected-mood">🍃 Peaceful</span>
+                                </div>
+                                <div class="ai-metric-box">
+                                    <span class="metric-label">Sentiment Sentiment</span>
+                                    <span class="metric-val" id="ai-sentiment-score">Neutral</span>
+                                </div>
+                            </div>
+                            <div class="ai-risk-section">
+                                <div class="risk-header">
+                                    <span>Toxicity Risk Level:</span>
+                                    <strong id="ai-risk-status" class="status-safe">Safe</strong>
+                                </div>
+                                <div class="risk-bar-container">
+                                    <div id="ai-risk-bar-fill" class="risk-bar-fill safe" style="width: 5%;"></div>
+                                </div>
+                            </div>
+                            <div class="ai-alerts-container" id="ai-warnings-block">
+                                <!-- Warnings will appear here dynamically -->
+                            </div>
+                            <div class="ai-suggestions-container" id="ai-suggestions-block">
+                                <div class="ai-suggestion-item help-tip">
+                                    <span class="icon">💡</span>
+                                    <p>Start writing your whisper to analyze mood, check toxicity risk, and get safety recommendations.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FEED SECTION ================= -->
+        <section id="section-feed" class="view-section">
+            <div class="feed-header-bar">
+                <h2 class="section-title">Whisper Feed</h2>
+                <!-- Filter Pills bar -->
+                <div class="feed-filters-row">
+                    <div class="horizontal-scroll-pills" id="feed-category-filter">
+                        <button class="filter-pill active" data-filter="all">All</button>
+                        <button class="filter-pill" data-filter="Confessions">💬 Confessions</button>
+                        <button class="filter-pill" data-filter="Crushes">💖 Crushes</button>
+                        <button class="filter-pill" data-filter="Academic">📚 Academic</button>
+                        <button class="filter-pill" data-filter="Exams">📝 Exams</button>
+                        <button class="filter-pill" data-filter="Professors">👨‍🏫 Professors</button>
+                        <button class="filter-pill" data-filter="Clubs">🎭 Clubs</button>
+                        <button class="filter-pill" data-filter="General">🍃 General</button>
+                        <button class="filter-pill bookmark-filter-pill" data-filter="bookmarks">🔖 Bookmarks</button>
+                    </div>
+                    
+                    <div class="feed-sorting-widget">
+                        <label for="feed-sort-select">Sort:</label>
+                        <select id="feed-sort-select" class="styled-select">
+                            <option value="recent">⏱️ Newest First</option>
+                            <option value="trending">👍 Most Upvotes</option>
+                            <option value="active">💬 Most Discussed</option>
+                            <option value="viral">🔥 Viral Heat</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feed Search Overlay / quick bar -->
+            <div class="feed-quick-search">
+                <div class="search-input-wrapper">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="feed-search-input" placeholder="Search whispers by keyword (e.g. library, class)...">
+                    <button class="clear-search-btn" id="feed-clear-search" style="display:none;">✕</button>
+                </div>
+            </div>
+
+            <!-- Feed Cards Container -->
+            <div id="whisper-feed-container" class="whisper-grid">
+                <!-- Dynamically loaded whispers cards -->
+            </div>
+
+            <!-- Empty feed state placeholder -->
+            <div id="feed-empty-state" class="empty-state hidden">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <h3>No whispers found</h3>
+                <p>Try clearing your filters, searching for something else, or share the first whisper in this category!</p>
+                <button class="btn btn-primary" onclick="navigateTo('create')">Write a Whisper</button>
+            </div>
+        </section>
+
+        <!-- ================= TRENDING SECTION ================= -->
+        <section id="section-trending" class="view-section">
+            <div class="section-heading-container">
+                <span class="subtitle-badge">🔥 Hottest Confessions</span>
+                <h2 class="section-title">Trending Whispers</h2>
+                <p class="section-subtitle">The posts with the highest upvotes across campus today.</p>
+            </div>
+
+            <!-- Top tags lists -->
+            <div class="trending-tags-container">
+                <h4>Trending Tags:</h4>
+                <div class="trending-tags-list" id="trending-tags-list">
+                    <!-- populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Trending cards feed -->
+            <div id="trending-feed-container" class="whisper-grid">
+                <!-- Dynamically loaded whispers sorted by votes -->
+            </div>
+        </section>
+
+        <!-- ================= CATEGORIES SECTION ================= -->
+        <section id="section-categories" class="view-section">
+            <div class="section-heading-container">
+                <span class="subtitle-badge">🗂️ Explore Topics</span>
+                <h2 class="section-title">Categories</h2>
+                <p class="section-subtitle">Dive into specific vibes, campus updates, or juicy topics.</p>
+            </div>
+
+            <div class="categories-grid" id="categories-grid-container">
+                <!-- Dynamically loaded category blocks with counts -->
+            </div>
+        </section>
+
+        <!-- ================= SEARCH SECTION ================= -->
+        <section id="section-search" class="view-section">
+            <div class="search-page-wrapper">
+                <div class="search-main-container">
+                    <h2 class="section-title text-center">Search Whispers</h2>
+                    <p class="section-subtitle text-center">Search through secrets, confessions, and tips with keywords or tags.</p>
+
+                    <div class="big-search-box">
+                        <svg class="big-search-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" id="main-search-input" placeholder="Type a keywords (e.g. 'canteen', 'math', 'crush')...">
+                        <button class="clear-search-btn big-clear-btn" id="main-clear-search" style="display:none;">✕</button>
+                    </div>
+
+                    <!-- Recommended tags -->
+                    <div class="search-suggestions">
+                        <span>Popular searches:</span>
+                        <div class="suggestion-pills">
+                            <button onclick="triggerSearch('crush')">💖 crush</button>
+                            <button onclick="triggerSearch('professor')">👨‍🏫 professor</button>
+                            <button onclick="triggerSearch('exam')">📝 exam</button>
+                            <button onclick="triggerSearch('canteen')">🍕 canteen</button>
+                            <button onclick="triggerSearch('library')">📚 library</button>
+                            <button onclick="triggerSearch('dorm')">🏢 dorm</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Results Feed -->
+                <div class="search-results-wrapper">
+                    <h3 id="search-status-text" class="results-header-text">Search results will appear here</h3>
+                    <div id="search-results-container" class="whisper-grid">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= EXAM HUB SECTION ================= -->
+        <section id="section-exam-hub" class="view-section">
+            <div class="section-heading-container">
+                <span class="subtitle-badge">📝 Academic Resources</span>
+                <h2 class="section-title">Exam Hub</h2>
+                <p class="section-subtitle">Find subject-wise notes, PYQs, important questions, syllabus, and study tips shared anonymously by peers.</p>
+            </div>
+
+            <!-- Exam Hub Controls -->
+            <div class="feed-quick-search" style="margin-bottom: 20px;">
+                <div class="search-input-wrapper">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="exam-search-input" placeholder="Search by subject name, code, topic...">
+                </div>
+            </div>
+
+            <div class="feed-filters-row" style="margin-bottom: 25px; display: flex; flex-direction: column; gap: 15px;">
+                <!-- Branch Filters -->
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Branch:</span>
+                    <div class="horizontal-scroll-pills" id="exam-branch-filter" style="display: inline-flex;">
+                        <button class="filter-pill active" data-filter="all">All Branches</button>
+                        <button class="filter-pill" data-filter="CSE">💻 CSE</button>
+                        <button class="filter-pill" data-filter="ECE">⚡ ECE</button>
+                        <button class="filter-pill" data-filter="ME">🔧 ME</button>
+                        <button class="filter-pill" data-filter="CE">🏢 CE</button>
+                        <button class="filter-pill" data-filter="Other">🌐 Other</button>
+                    </div>
+                </div>
+                <!-- Semester Filters -->
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Semester:</span>
+                    <div class="horizontal-scroll-pills" id="exam-sem-filter" style="display: inline-flex;">
+                        <button class="filter-pill active" data-filter="all">All Semesters</button>
+                        <button class="filter-pill" data-filter="1">Sem 1-2</button>
+                        <button class="filter-pill" data-filter="3">Sem 3-4</button>
+                        <button class="filter-pill" data-filter="5">Sem 5-6</button>
+                        <button class="filter-pill" data-filter="7">Sem 7-8</button>
+                    </div>
+                </div>
+                <!-- Category Filters -->
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Category:</span>
+                    <div class="horizontal-scroll-pills" id="exam-cat-filter" style="display: inline-flex;">
+                        <button class="filter-pill active" data-filter="all">All Content</button>
+                        <button class="filter-pill" data-filter="Notes">📚 Notes</button>
+                        <button class="filter-pill" data-filter="PYQ"> PYQ Papers</button>
+                        <button class="filter-pill" data-filter="Syllabus">🗺️ Syllabus</button>
+                        <button class="filter-pill" data-filter="Tips">💡 Exam Tips</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Resource Action Trigger Card -->
+            <div class="glass-info-card" style="margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 25px; border-radius: var(--border-radius-lg); background: rgba(255,255,255,0.02); border: 1px solid var(--card-border);">
+                <div>
+                    <h3 style="font-family: var(--font-headings); font-size: 1.25rem; font-weight: 700; margin-bottom: 6px;">Have useful notes or past year question papers?</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Upload them anonymously to help your fellow students prepare. All uploads are checked by safety filters.</p>
+                </div>
+                <button class="btn btn-primary" onclick="openModal('upload-exam-modal')" style="flex-shrink: 0;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    Upload Resource
+                </button>
+            </div>
+
+            <!-- Grid container -->
+            <div id="exam-resources-grid" class="whisper-grid">
+                <!-- Loaded dynamically -->
+            </div>
+            
+            <!-- Empty state -->
+            <div id="exam-empty-state" class="empty-state hidden">
+                <h3>No resources found</h3>
+                <p>Try resetting filters or search for something else.</p>
+            </div>
+        </section>
+
+        <!-- ================= PROFESSOR INFO SECTION ================= -->
+        <section id="section-prof-info" class="view-section">
+            <div class="section-heading-container">
+                <span class="subtitle-badge">👨‍🏫 Faculty Feedback</span>
+                <h2 class="section-title">Professor Directory</h2>
+                <p class="section-subtitle">Anonymous respectful feedback on teaching styles, helpfulness, and doubt-solving. Strict moderation is active.</p>
+            </div>
+
+            <div class="feed-quick-search" style="margin-bottom: 20px;">
+                <div class="search-input-wrapper">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="prof-search-input" placeholder="Search professor name or department...">
+                </div>
+            </div>
+
+            <div class="feed-filters-row" style="margin-bottom: 25px;">
+                <div class="horizontal-scroll-pills" id="prof-dept-filter">
+                    <button class="filter-pill active" data-filter="all">All Departments</button>
+                    <button class="filter-pill" data-filter="CSE">CSE / IT</button>
+                    <button class="filter-pill" data-filter="ECE">ECE / EEE</button>
+                    <button class="filter-pill" data-filter="ME">Mechanical</button>
+                    <button class="filter-pill" data-filter="CE">Civil</button>
+                    <button class="filter-pill" data-filter="Sciences">Basic Sciences</button>
+                </div>
+            </div>
+
+            <!-- Moderation Warning banner -->
+            <div class="safety-helpline-box" style="margin-bottom: 30px; background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.15); padding: 16px;">
+                <h4 style="color: var(--danger-color); margin-bottom: 4px; font-weight: 700; font-size: 0.95rem;">⚠️ Respectful Moderation Guardrails</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">Feedback must focus strictly on teaching methods, grading criteria, helpfulness, and doubt solving. Abuse, threats, personal attacks, or doxxing will trigger automatic banning and IP-level holds.</p>
+            </div>
+
+            <div id="prof-cards-grid" class="whisper-grid">
+                <!-- Loaded dynamically -->
+            </div>
+
+            <div id="prof-empty-state" class="empty-state hidden">
+                <h3>No professors found</h3>
+                <p>Try searching for a different keyword or department.</p>
+            </div>
+        </section>
+
+        <!-- ================= CANTEEN CORNER SECTION ================= -->
+        <section id="section-canteen" class="view-section">
+            <div class="section-heading-container">
+                <span class="subtitle-badge">🍕 Campus Cafeteria</span>
+                <h2 class="section-title">Canteen Corner</h2>
+                <p class="section-subtitle">Today's menu, real-time crowd status, price details, student ratings, and anonymous food reviews.</p>
+            </div>
+
+            <!-- Crowd Indicator widget -->
+            <div class="home-stats-bar" style="margin-bottom: 30px; padding: 20px; grid-template-columns: repeat(3, 1fr);">
+                <div class="stat-card" style="border-right: 1px solid var(--card-border); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;">
+                    <h3 id="canteen-crowd-status" class="status-low" style="-webkit-text-fill-color: initial; margin-bottom: 0;">Low</h3>
+                    <p style="margin-bottom: 2px;">Current Crowd level</p>
+                    <div class="crowd-update-btns" style="display: flex; gap: 6px;">
+                        <button class="crowd-btn" onclick="updateCanteenCrowd('Low')" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); color: #10b981; padding: 3px 8px; font-size: 0.75rem; border-radius: 4px; cursor: pointer; transition: all 0.2s;">🟢 Low</button>
+                        <button class="crowd-btn" onclick="updateCanteenCrowd('Medium')" style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.2); color: #f59e0b; padding: 3px 8px; font-size: 0.75rem; border-radius: 4px; cursor: pointer; transition: all 0.2s;">🟡 Mid</button>
+                        <button class="crowd-btn" onclick="updateCanteenCrowd('High')" style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); color: #ef4444; padding: 3px 8px; font-size: 0.75rem; border-radius: 4px; cursor: pointer; transition: all 0.2s;">🔴 High</button>
+                    </div>
+                </div>
+                <div class="stat-card" style="border-right: 1px solid var(--card-border);">
+                    <h3 id="canteen-best-item" style="font-size: 1.8rem; padding-top: 5px;">Double Cheese Pizza 🍕</h3>
+                    <p>Best Item of the Day</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="canteen-items-count">--</h3>
+                    <p>Menu Items Available</p>
+                </div>
+            </div>
+
+            <!-- Add Food Review Trigger -->
+            <div class="glass-info-card" style="margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 25px; border-radius: var(--border-radius-lg); background: rgba(255,255,255,0.02); border: 1px solid var(--card-border);">
+                <div>
+                    <h3 style="font-family: var(--font-headings); font-size: 1.25rem; font-weight: 700; margin-bottom: 6px;">How was your lunch today?</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Share your review on menu quality, cafeteria service, or pricing. Help others choose the best meal!</p>
+                </div>
+                <button class="btn btn-primary" onclick="openModal('add-food-review-modal')" style="flex-shrink: 0;">
+                    ⭐ Add Review
+                </button>
+            </div>
+
+            <!-- Canteen Corner Layout: Menu (Left) and Popular Ranking (Right) -->
+            <div class="admin-grid" style="align-items: flex-start;">
+                <!-- Main Column: Today's Menu -->
+                <div class="admin-main-col">
+                    <div class="admin-card" style="padding: 0; background: none; border: none; box-shadow: none;">
+                        <div class="section-title-row" style="margin-bottom: 15px;">
+                            <h3 style="font-family: var(--font-headings); font-size: 1.4rem; font-weight: 800;">🍔 Today's Menu</h3>
+                            <div class="horizontal-scroll-pills" id="canteen-menu-filter" style="margin: 0;">
+                                <button class="filter-pill active" data-filter="all">All</button>
+                                <button class="filter-pill" data-filter="Meals">Meals</button>
+                                <button class="filter-pill" data-filter="Snacks">Snacks</button>
+                                <button class="filter-pill" data-filter="Drinks">Drinks</button>
+                            </div>
+                        </div>
+                        <div id="canteen-menu-grid" class="whisper-grid" style="grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px;">
+                            <!-- Loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Column: Food Reviews Feed & Rankings -->
+                <div class="admin-sidebar-col" style="display: flex; flex-direction: column; gap: 25px;">
+                    <!-- Rankings -->
+                    <div class="admin-card">
+                        <h3>🏆 Top Rated Items</h3>
+                        <p class="card-desc">Most popular foods voted by students</p>
+                        <div id="canteen-rankings-list" style="display: flex; flex-direction: column; gap: 12px; margin-top: 15px;">
+                            <!-- Loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Recent Canteen Reviews Feed -->
+                    <div class="admin-card">
+                        <h3>💬 Recent Food Reviews</h3>
+                        <p class="card-desc">Anonymous reviews left by canteen customers</p>
+                        <div id="canteen-reviews-feed" style="max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin-top: 15px; padding-right: 5px;">
+                            <!-- Loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CAMPUS UPDATES SECTION ================= -->
+        <section id="section-updates" class="view-section">
+            <div class="section-heading-container">
+                <span class="subtitle-badge">📢 Notice Board</span>
+                <h2 class="section-title">Campus Updates</h2>
+                <p class="section-subtitle">Student events, club notices, academic deadline reminders, and lost & found reports shared anonymously by peer organizers.</p>
+            </div>
+
+            <!-- Trigger Button Row -->
+            <div class="glass-info-card" style="margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 25px; border-radius: var(--border-radius-lg); background: rgba(255,255,255,0.02); border: 1px solid var(--card-border);">
+                <div>
+                    <h3 style="font-family: var(--font-headings); font-size: 1.25rem; font-weight: 700; margin-bottom: 6px;">Hosting an event or lost something?</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Share the announcement with your campus. Select the proper tag to notify relevant groups.</p>
+                </div>
+                <button class="btn btn-primary" onclick="openModal('add-update-modal')" style="flex-shrink: 0;">
+                    📣 Post Notice
+                </button>
+            </div>
+
+            <!-- Search and filters -->
+            <div class="feed-header-bar" style="margin-bottom: 25px;">
+                <div class="feed-filters-row">
+                    <div class="horizontal-scroll-pills" id="updates-cat-filter">
+                        <button class="filter-pill active" data-filter="all">All Notices</button>
+                        <button class="filter-pill" data-filter="Events">🎉 Events</button>
+                        <button class="filter-pill" data-filter="Announcements">📢 Club Announcements</button>
+                        <button class="filter-pill" data-filter="Reminders">⏰ Deadlines & Reminders</button>
+                        <button class="filter-pill" data-filter="LostAndFound">🔍 Lost & Found</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Updates Notice Timeline -->
+            <div id="updates-notices-list" style="display: flex; flex-direction: column; gap: 20px;">
+                <!-- Loaded dynamically -->
+            </div>
+
+            <div id="updates-empty-state" class="empty-state hidden">
+                <h3>No notices posted</h3>
+                <p>Be the first to post a notice in this category!</p>
+            </div>
+        </section>
+
+        <!-- ================= RESOURCE LIBRARY SECTION ================= -->
+        <section id="section-resources" class="view-section">
+            <div class="section-heading-container">
+                <span class="subtitle-badge">📁 File Hub</span>
+                <h2 class="section-title">Resource Library</h2>
+                <p class="section-subtitle">Mock file directory of student templates, calculators, textbooks, codes, and campus guides.</p>
+            </div>
+
+            <!-- Library Folder directories explorer -->
+            <div class="stats-layout" style="grid-template-columns: 240px 1fr; gap: 30px; display: grid;">
+                <!-- Sidebar: Folders List -->
+                <div class="admin-card" style="padding: 15px; align-self: flex-start; position: sticky; top: 100px;">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 15px;">📁 Folders</h3>
+                    <div id="resources-folders-list" style="display: flex; flex-direction: column; gap: 8px;">
+                        <button class="filter-pill active" style="width: 100%; text-align: left; justify-content: flex-start;" data-folder="all">📂 All Resources</button>
+                        <button class="filter-pill" style="width: 100%; text-align: left; justify-content: flex-start;" data-folder="Codes">💻 Programming Code</button>
+                        <button class="filter-pill" style="width: 100%; text-align: left; justify-content: flex-start;" data-folder="Guides">🗺️ Campus Guides & Maps</button>
+                        <button class="filter-pill" style="width: 100%; text-align: left; justify-content: flex-start;" data-folder="Formulas">📐 Formula Sheets</button>
+                        <button class="filter-pill" style="width: 100%; text-align: left; justify-content: flex-start;" data-folder="ClubFiles">🎭 Club Resources</button>
+                        <button class="filter-pill" style="width: 100%; text-align: left; justify-content: flex-start;" data-folder="Others">📦 Other Files</button>
+                    </div>
+                </div>
+
+                <!-- Main area: Files Grid -->
+                <div>
+                    <!-- Search & Upload actions header -->
+                    <div style="display: flex; gap: 15px; margin-bottom: 25px; flex-wrap: wrap;">
+                        <div class="search-input-wrapper" style="flex: 1; min-width: 250px;">
+                            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input type="text" id="resources-search-input" placeholder="Search files by name or description...">
+                        </div>
+                        <button class="btn btn-primary" onclick="openModal('add-resource-modal')">
+                            ➕ Share File Link
+                        </button>
+                    </div>
+
+                    <!-- Files grid -->
+                    <div id="resources-files-grid" class="whisper-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+                        <!-- Loaded dynamically -->
+                    </div>
+
+                    <div id="resources-empty-state" class="empty-state hidden">
+                        <h3>No files found</h3>
+                        <p>Try searching for a different keyword or check another folder.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= EXAM UPLOAD modal ================= -->
+        <div id="upload-exam-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>📚 Upload Academic Resource</h3>
+                    <button class="modal-close-btn" onclick="closeModal('upload-exam-modal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="upload-exam-form">
+                        <div class="form-group">
+                            <label for="exam-form-title">Resource Title</label>
+                            <input type="text" id="exam-form-title" placeholder="e.g. Calculus II Integration formulas sheet" required maxlength="50">
+                        </div>
+                        <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div>
+                                <label for="exam-form-subject">Subject / Course Name</label>
+                                <input type="text" id="exam-form-subject" placeholder="e.g. Mathematics II" required maxlength="30">
+                            </div>
+                            <div>
+                                <label for="exam-form-code">Subject Code (Optional)</label>
+                                <input type="text" id="exam-form-code" placeholder="e.g. MATH102" maxlength="10">
+                            </div>
+                        </div>
+                        <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                            <div>
+                                <label for="exam-form-branch">Branch</label>
+                                <select id="exam-form-branch" class="styled-select" required>
+                                    <option value="CSE">CSE</option>
+                                    <option value="ECE">ECE</option>
+                                    <option value="ME">ME</option>
+                                    <option value="CE">CE</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="exam-form-sem">Semester</label>
+                                <select id="exam-form-sem" class="styled-select" required>
+                                    <option value="1">Sem 1</option>
+                                    <option value="2">Sem 2</option>
+                                    <option value="3">Sem 3</option>
+                                    <option value="4">Sem 4</option>
+                                    <option value="5">Sem 5</option>
+                                    <option value="6">Sem 6</option>
+                                    <option value="7">Sem 7</option>
+                                    <option value="8">Sem 8</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="exam-form-cat">Category</label>
+                                <select id="exam-form-cat" class="styled-select" required>
+                                    <option value="Notes">Notes</option>
+                                    <option value="PYQ">PYQ Paper</option>
+                                    <option value="Syllabus">Syllabus</option>
+                                    <option value="Tips">Exam Tips</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="exam-form-desc">Short Description (Max 150 chars)</label>
+                            <textarea id="exam-form-desc" rows="3" placeholder="Brief details about topics covered, year of question paper, etc." required maxlength="150"></textarea>
+                        </div>
+                        <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div>
+                                <label for="exam-form-file">Mock File Name</label>
+                                <input type="text" id="exam-form-file" placeholder="e.g. Calculus_Formula_Sheet.pdf" required maxlength="40">
+                            </div>
+                            <div>
+                                <label for="exam-form-size">File Size (e.g. 2.4 MB)</label>
+                                <input type="text" id="exam-form-size" placeholder="e.g. 1.2 MB" required maxlength="15">
+                            </div>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="exam-safety-check" required>
+                            <label for="exam-safety-check">I confirm this resource does not violate academic integrity or copyright rules.</label>
+                        </div>
+                        <div class="modal-footer" style="padding: 15px 0 0 0; background: none; border-top: none; display: flex; gap: 10px;">
+                            <button type="submit" class="btn btn-primary" style="flex: 1;">Upload Anonymously</button>
+                            <button type="button" class="btn btn-secondary" onclick="closeModal('upload-exam-modal')" style="flex: 1;">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= ADD PROFESSOR REVIEW modal ================= -->
+        <div id="add-prof-review-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>👨‍🏫 Add Professor Feedback</h3>
+                    <button class="modal-close-btn" onclick="closeModal('add-prof-review-modal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="add-prof-review-form">
+                        <input type="hidden" id="prof-form-id">
+                        <div class="form-group">
+                            <label>Professor Name</label>
+                            <input type="text" id="prof-form-name-display" readonly style="opacity: 0.7; background: rgba(255,255,255,0.01);">
+                        </div>
+                        <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div>
+                                <label>Helpful Rating (1 to 5 Stars)</label>
+                                <div class="rating-stars-input" id="prof-helpful-stars" style="display: flex; gap: 5px; font-size: 1.5rem; color: rgba(255,255,255,0.2); cursor: pointer;">
+                                    <span data-value="1">★</span><span data-value="2">★</span><span data-value="3">★</span><span data-value="4">★</span><span data-value="5">★</span>
+                                </div>
+                                <input type="hidden" id="prof-form-rating-helpful" value="0" required>
+                            </div>
+                            <div>
+                                <label>Doubt-Solving Rating (1 to 5 Stars)</label>
+                                <div class="rating-stars-input" id="prof-doubt-stars" style="display: flex; gap: 5px; font-size: 1.5rem; color: rgba(255,255,255,0.2); cursor: pointer;">
+                                    <span data-value="1">★</span><span data-value="2">★</span><span data-value="3">★</span><span data-value="4">★</span><span data-value="5">★</span>
+                                </div>
+                                <input type="hidden" id="prof-form-rating-doubt" value="0" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="prof-form-tags">Teaching Style Tags (Comma separated)</label>
+                            <input type="text" id="prof-form-tags" placeholder="e.g. Chill, Practical, Exam Focused, Fair Grader" maxlength="60">
+                        </div>
+                        <div class="form-group">
+                            <label for="prof-form-comment">Anonymous Feedback Comment</label>
+                            <textarea id="prof-form-comment" rows="4" placeholder="Explain your experience with their teaching style, grading methodology, or responsiveness. Keep it constructive." required maxlength="250"></textarea>
+                        </div>
+                        <div class="safety-helpline-box" style="background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.15); padding: 12px; margin-bottom: 20px; font-size: 0.8rem;">
+                            <span style="color: var(--danger-color); font-weight: 700;">⚠️ Safety Filter:</span> Reviews are scrutinized for abusive language, slang, or insults. Offending reviews will be rejected and sent to moderation.
+                        </div>
+                        <div class="modal-footer" style="padding: 15px 0 0 0; background: none; border-top: none; display: flex; gap: 10px;">
+                            <button type="submit" class="btn btn-primary" style="flex: 1;">Submit Feedback</button>
+                            <button type="button" class="btn btn-secondary" onclick="closeModal('add-prof-review-modal')" style="flex: 1;">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= ADD FOOD REVIEW modal ================= -->
+        <div id="add-food-review-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🍔 Share Food Experience</h3>
+                    <button class="modal-close-btn" onclick="closeModal('add-food-review-modal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="add-food-review-form">
+                        <div class="form-group">
+                            <label for="food-form-select">Select Food Item</label>
+                            <select id="food-form-select" class="styled-select" required>
+                                <!-- Loaded dynamically via JS -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Food Quality Rating</label>
+                            <div class="rating-stars-input" id="food-rating-stars" style="display: flex; gap: 5px; font-size: 1.5rem; color: rgba(255,255,255,0.2); cursor: pointer;">
+                                <span data-value="1">★</span><span data-value="2">★</span><span data-value="3">★</span><span data-value="4">★</span><span data-value="5">★</span>
+                            </div>
+                            <input type="hidden" id="food-form-rating" value="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="food-form-comment">Review Content (Max 150 chars)</label>
+                            <textarea id="food-form-comment" rows="3" placeholder="How did it taste? Was it worth the price?" required maxlength="150"></textarea>
+                        </div>
+                        <div class="modal-footer" style="padding: 15px 0 0 0; background: none; border-top: none; display: flex; gap: 10px;">
+                            <button type="submit" class="btn btn-primary" style="flex: 1;">Submit Review</button>
+                            <button type="button" class="btn btn-secondary" onclick="closeModal('add-food-review-modal')" style="flex: 1;">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= POST CAMPUS UPDATE modal ================= -->
+        <div id="add-update-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>📢 Post Notice on Bulletin Board</h3>
+                    <button class="modal-close-btn" onclick="closeModal('add-update-modal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="add-update-form">
+                        <div class="form-group">
+                            <label for="update-form-title">Notice Title</label>
+                            <input type="text" id="update-form-title" placeholder="e.g. Lost keys in block B / Coding Contest tomorrow" required maxlength="50">
+                        </div>
+                        <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div>
+                                <label for="update-form-cat">Category</label>
+                                <select id="update-form-cat" class="styled-select" required>
+                                    <option value="Events">🎉 Event</option>
+                                    <option value="Announcements">📢 Club Announcement</option>
+                                    <option value="Reminders">⏰ Deadline & Reminder</option>
+                                    <option value="LostAndFound">🔍 Lost & Found</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="update-form-contact">Contact Info / Organizer (Optional)</label>
+                                <input type="text" id="update-form-contact" placeholder="e.g. IEEE Club / Anon student" maxlength="30">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="update-form-desc">Description (Max 250 chars)</label>
+                            <textarea id="update-form-desc" rows="4" placeholder="Write full details about dates, timings, locations, rewards for lost items, etc." required maxlength="250"></textarea>
+                        </div>
+                        <div class="modal-footer" style="padding: 15px 0 0 0; background: none; border-top: none; display: flex; gap: 10px;">
+                            <button type="submit" class="btn btn-primary" style="flex: 1;">Post Notice</button>
+                            <button type="button" class="btn btn-secondary" onclick="closeModal('add-update-modal')" style="flex: 1;">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= ADD RESOURCE LINK modal ================= -->
+        <div id="add-resource-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>📁 Share Resource File Link</h3>
+                    <button class="modal-close-btn" onclick="closeModal('add-resource-modal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="add-resource-form">
+                        <div class="form-group">
+                            <label for="resource-form-name">File / Tool Name</label>
+                            <input type="text" id="resource-form-name" placeholder="e.g. CGPA Calculator Excel Template / Student Handbook" required maxlength="50">
+                        </div>
+                        <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div>
+                                <label for="resource-form-cat">Folder Category</label>
+                                <select id="resource-form-cat" class="styled-select" required>
+                                    <option value="Codes">Programming Code</option>
+                                    <option value="Guides">Campus Guides & Maps</option>
+                                    <option value="Formulas">Formula Sheets</option>
+                                    <option value="ClubFiles">Club Resources</option>
+                                    <option value="Others">Other Files</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="resource-form-link">Download / View Mock URL</label>
+                                <input type="text" id="resource-form-link" placeholder="e.g. https://drive.google.com/..." required maxlength="100">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="resource-form-desc">Short Description (Max 150 chars)</label>
+                            <textarea id="resource-form-desc" rows="3" placeholder="Detail what this template, map, or guide helps students with." required maxlength="150"></textarea>
+                        </div>
+                        <div class="modal-footer" style="padding: 15px 0 0 0; background: none; border-top: none; display: flex; gap: 10px;">
+                            <button type="submit" class="btn btn-primary" style="flex: 1;">Share Resource</button>
+                            <button type="button" class="btn btn-secondary" onclick="closeModal('add-resource-modal')" style="flex: 1;">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= STATS SECTION ================= -->
+        <section id="section-stats" class="view-section">
+            <div class="section-heading-container">
+                <span class="subtitle-badge">📊 Analytics</span>
+                <h2 class="section-title">Campus Metrics</h2>
+                <p class="section-subtitle">Real-time statistics of interactions, active times, and popular discussions.</p>
+            </div>
+
+            <div class="stats-layout">
+                <!-- Numbers Grid -->
+                <div class="stats-metric-cards">
+                    <div class="metric-card">
+                        <div class="metric-icon bg-violet">🤫</div>
+                        <div class="metric-info">
+                            <span class="metric-label">Total Whispers</span>
+                            <span class="metric-val" id="metric-total-whispers">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon bg-pink">🔥</div>
+                        <div class="metric-info">
+                            <span class="metric-label">Reactions (Votes)</span>
+                            <span class="metric-val" id="metric-total-votes">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon bg-blue">💬</div>
+                        <div class="metric-info">
+                            <span class="metric-label">Total Comments</span>
+                            <span class="metric-val" id="metric-total-comments">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon bg-teal">⚡</div>
+                        <div class="metric-info">
+                            <span class="metric-label">Engagement Rate</span>
+                            <span class="metric-val" id="metric-engagement-rate">0%</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon bg-green">🟢</div>
+                        <div class="metric-info">
+                            <span class="metric-label">Online Students</span>
+                            <span class="metric-val" id="metric-total-online">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphs wrapper -->
+                <div class="stats-charts-row">
+                    <!-- CSS Bar Chart -->
+                    <div class="chart-box">
+                        <h3>📈 Weekly Whisper Velocity</h3>
+                        <p class="chart-desc">Number of whispers shared per day</p>
+                        <div class="bar-chart-container">
+                            <div class="bar-chart-y-axis">
+                                <span>100</span>
+                                <span>50</span>
+                                <span>0</span>
+                            </div>
+                            <div class="bar-chart-bars">
+                                <div class="chart-bar-col">
+                                    <div class="chart-bar" style="height: 65%;" data-val="65"></div>
+                                    <span class="bar-label">Mon</span>
+                                </div>
+                                <div class="chart-bar-col">
+                                    <div class="chart-bar" style="height: 48%;" data-val="48"></div>
+                                    <span class="bar-label">Tue</span>
+                                </div>
+                                <div class="chart-bar-col">
+                                    <div class="chart-bar" style="height: 82%;" data-val="82"></div>
+                                    <span class="bar-label">Wed</span>
+                                </div>
+                                <div class="chart-bar-col">
+                                    <div class="chart-bar" style="height: 95%;" data-val="95"></div>
+                                    <span class="bar-label">Thu</span>
+                                </div>
+                                <div class="chart-bar-col">
+                                    <div class="chart-bar" style="height: 70%;" data-val="70"></div>
+                                    <span class="bar-label">Fri</span>
+                                </div>
+                                <div class="chart-bar-col">
+                                    <div class="chart-bar" style="height: 30%;" data-val="30"></div>
+                                    <span class="bar-label">Sat</span>
+                                </div>
+                                <div class="chart-bar-col">
+                                    <div class="chart-bar" style="height: 40%;" data-val="40"></div>
+                                    <span class="bar-label">Sun</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category popular progress bars -->
+                    <div class="chart-box">
+                        <h3>🔥 Category Share Breakdown</h3>
+                        <p class="chart-desc">Popularity index based on whisper volume</p>
+                        <div class="category-breakdown-list" id="stats-category-progress">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SAFETY SECTION ================= -->
+        <section id="section-safety" class="view-section">
+            <div class="section-heading-container">
+                <span class="subtitle-badge">🛡️ Community Rules</span>
+                <h2 class="section-title">Safety & Moderation</h2>
+                <p class="section-subtitle">How we keep Campus Whisper a constructive and safe space for all students.</p>
+            </div>
+
+            <div class="safety-layout">
+                <div class="safety-rules-grid">
+                    <div class="rule-card">
+                        <div class="rule-number">01</div>
+                        <h3>No Doxxing or Real Names</h3>
+                        <p>Do not share phone numbers, addresses, personal emails, or real names of students. Initials are acceptable, but naming individuals maliciously is strictly against terms.</p>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-number">02</div>
+                        <h3>Zero Tolerance for Harassment</h3>
+                        <p>Targeted bullying, threats, blackmails, and direct slurs are strictly prohibited. Whispers reported repeatedly will be automatically flagged and removed.</p>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-number">03</div>
+                        <h3>Peer Moderation</h3>
+                        <p>Any student can report a whisper by clicking the flag icon. If a whisper receives multiple flags, it is instantly hidden from the feed and sent for inspection.</p>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-number">04</div>
+                        <h3>Crisis Support</h3>
+                        <p>If you or anyone you know is going through mental health struggles, you are not alone. Please check out the support links below to speak with campus counselling or hotlines.</p>
+                    </div>
+                </div>
+
+                <div class="safety-helpline-box">
+                    <h3>💡 Student Support & Counselling Center</h3>
+                    <p>Facing exam stress, relationship issues, or feelings of isolation? Reach out anonymously or visit resources:</p>
+                    <div class="helpline-links">
+                        <div class="helpline-item">
+                            <strong>🏫 Campus Counselling</strong>
+                            <span>Building A, Room 402 • Ext 4920</span>
+                        </div>
+                        <div class="helpline-item">
+                            <strong>📞 National Helpline</strong>
+                            <span>988 Suicide & Crisis Lifeline • Call/Text 24/7</span>
+                        </div>
+                        <div class="helpline-item">
+                            <strong>✉️ Crisis Text Line</strong>
+                            <span>Text HOME to 741741 for confidential support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SETTINGS SECTION ================= -->
+        <section id="section-settings" class="view-section">
+            <div class="section-heading-container">
+                <span class="subtitle-badge">⚙️ Personalization</span>
+                <h2 class="section-title">Settings</h2>
+                <p class="section-subtitle">Customize theme presets, font configurations, and local app data storage.</p>
+            </div>
+
+            <div class="settings-grid">
+                <!-- Theme styling section -->
+                <div class="settings-card">
+                    <h3>🎨 Choose App Theme Style</h3>
+                    <p>Toggle between gorgeous customized color accent setups:</p>
+                    <div class="theme-options-grid">
+                        <button class="theme-select-btn active" data-theme="theme-indigo">
+                            <span class="theme-color-preview" style="background: linear-gradient(135deg, #6366f1, #a855f7);"></span>
+                            Deep Indigo Space
+                        </button>
+                        <button class="theme-select-btn" data-theme="theme-emerald">
+                            <span class="theme-color-preview" style="background: linear-gradient(135deg, #10b981, #06b6d4);"></span>
+                            Teal Aurora
+                        </button>
+                        <button class="theme-select-btn" data-theme="theme-cyber">
+                            <span class="theme-color-preview" style="background: linear-gradient(135deg, #ff007f, #3b82f6);"></span>
+                            Cyberpunk Neon
+                        </button>
+                        <button class="theme-select-btn" data-theme="theme-sunset">
+                            <span class="theme-color-preview" style="background: linear-gradient(135deg, #f97316, #ef4444);"></span>
+                            Sunset Ember
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Font size section -->
+                <div class="settings-card">
+                    <h3>FontSize Scaling</h3>
+                    <p>Adjust text scaling on cards for better reading accessibility:</p>
+                    <div class="font-scale-control">
+                        <span class="font-indicator size-s">A</span>
+                        <input type="range" id="settings-font-slider" min="14" max="22" value="16" class="styled-range">
+                        <span class="font-indicator size-l">A</span>
+                    </div>
+                    <span id="font-size-preview-val" class="font-size-text">16px</span>
+                </div>
+
+                <!-- Data control section -->
+                <div class="settings-card">
+                    <h3>📦 Application Data Management</h3>
+                    <p>Whisper data is stored locally in your web browser. You can export/import, or completely reset the app state:</p>
+                    <div class="data-actions-row">
+                        <button class="btn btn-secondary" id="settings-btn-export">
+                            📥 Export Whispers (JSON)
+                        </button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('import-file-picker').click()">
+                            📤 Import Whispers (JSON)
+                        </button>
+                        <input type="file" id="import-file-picker" style="display:none;" accept=".json">
+                    </div>
+                    <button class="btn btn-danger" id="settings-btn-reset">
+                        🚨 Wipe Data & Load Defaults
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ABOUT SECTION ================= -->
+        <section id="section-about" class="view-section">
+            <div class="section-heading-container">
+                <span class="subtitle-badge">💡 Project Info</span>
+                <h2 class="section-title">About Campus Whisper</h2>
+                <p class="section-subtitle">Discover the origins and technology behind this platform.</p>
+            </div>
+
+            <div class="about-layout">
+                <div class="about-card text-center">
+                    <svg class="about-logo" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <h3>Campus Whisper v1.0.0</h3>
+                    <p>Campus Whisper was built to give university students a space to let off steam, request academic advice, discuss campus gossips, or declare anonymous crushes without fear of judgment. Built using clean, semantic vanilla web technologies.</p>
+                </div>
+
+                <!-- FAQ Accordion -->
+                <div class="faq-container">
+                    <h3>Frequently Asked Questions</h3>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>How is this anonymous?</span>
+                            <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>We do not store your user account details, credentials, or sessions on any remote databases. Your post actions are processed locally. All submissions saved are associated only with the random timestamp generated at submission.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Can professors track who wrote a whisper?</span>
+                            <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>No, there is no tracker or identification script associated with Campus Whisper. Not even the website creators can figure out who wrote a specific post, ensuring safety and confidentiality.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>How does voting and comment listing work?</span>
+                            <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Whisper statistics like vote values and comments are saved dynamically inside your browser's local storage. This client-side approach ensures high speeds, privacy, and full offline usability.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ADMIN SECTION ================= -->
+        <section id="section-admin" class="view-section">
+            <div class="section-heading-container">
+                <span class="subtitle-badge">🛡️ Moderator Access</span>
+                <h2 class="section-title">Campus Moderation</h2>
+                <p class="section-subtitle">Admin center to review reports, manage blacklists, and maintain campus safety.</p>
+            </div>
+
+            <!-- Login Container -->
+            <div id="admin-login-container" class="admin-login-card">
+                <div class="login-header text-center">
+                    <div class="lock-icon-wrapper">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    </div>
+                    <h3>Admin Login</h3>
+                    <p>Enter moderator credentials to access dashboard</p>
+                </div>
+                <form id="admin-login-form">
+                    <div class="form-group">
+                        <label for="admin-username">Username</label>
+                        <input type="text" id="admin-username" placeholder="e.g. admin" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="admin-password">Password</label>
+                        <input type="password" id="admin-password" placeholder="••••••••" required>
+                    </div>
+                    <div class="demo-credentials">
+                        <strong>Demo Access:</strong> Username: <code>admin</code> | Password: <code>password</code>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Log In as Admin</button>
+                </form>
+            </div>
+
+            <!-- Dashboard Control Panel Container -->
+            <div id="admin-dashboard-container" class="admin-dashboard hidden">
+                <div class="admin-dashboard-header">
+                    <div class="admin-welcome-msg">
+                        <h3>Welcome back, Admin</h3>
+                        <p>System Status: 🟢 Secure & Live</p>
+                    </div>
+                    <button class="btn btn-secondary btn-logout" id="admin-logout-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                        Log Out Admin
+                    </button>
+                </div>
+
+                <!-- Admin KPIs Grid -->
+                <div class="admin-stats-row">
+                    <div class="admin-stat-card">
+                        <div class="stat-icon bg-pink">🚨</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Flagged Queue</span>
+                            <span class="stat-val" id="admin-stat-flagged">0</span>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="stat-icon bg-danger">🗑️</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Permanently Deleted</span>
+                            <span class="stat-val" id="admin-stat-deleted">0</span>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="stat-icon bg-orange">⚠️</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Auto-mod Holds</span>
+                            <span class="stat-val" id="admin-stat-holds">0</span>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="stat-icon bg-violet">🔑</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Banned Keywords</span>
+                            <span class="stat-val" id="admin-stat-keywords">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Grid -->
+                <div class="admin-grid">
+                    <!-- Left Column: Flagged Queue -->
+                    <div class="admin-main-col">
+                        <div class="admin-card">
+                            <div class="card-title-row">
+                                <h3>🚨 Reported Whispers Queue</h3>
+                                <span class="badge" id="admin-queue-badge">0 items</span>
+                            </div>
+                            <p class="card-desc">Review reported whispers. Keep them to clear reports, or permanently delete them.</p>
+                            <div class="admin-queue-list" id="admin-reported-queue-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Keywords & Analytics & Audit Logs -->
+                    <div class="admin-sidebar-col">
+                        <!-- Analytics Chart -->
+                        <div class="admin-card">
+                            <h3>📊 Report Reasons Breakdown</h3>
+                            <p class="card-desc">Volume of flags categorized by report reason</p>
+                            <div class="admin-chart-container" id="admin-report-reasons-chart">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Keywords Manager -->
+                        <div class="admin-card">
+                            <h3>🚫 Banned Keywords Manager</h3>
+                            <p class="card-desc">New whispers containing these words will be auto-flagged and held in queue.</p>
+                            <form id="admin-keyword-form" class="keyword-add-form">
+                                <input type="text" id="admin-keyword-input" placeholder="Add keyword..." required maxlength="25">
+                                <button type="submit" class="btn btn-primary">Add</button>
+                            </form>
+                            <div class="keyword-tags-container" id="admin-keywords-list">
+                                <!-- Removable badges -->
+                            </div>
+                        </div>
+
+                        <!-- Audit Logs Console -->
+                        <div class="admin-card">
+                            <h3>📜 Moderation Audit Logs</h3>
+                            <p class="card-desc">History of recent administrative decisions</p>
+                            <div class="audit-logs-console" id="admin-audit-logs">
+                                <!-- Loaded dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Action Button for Mobile -->
+    <button class="fab-btn" id="fab-create-btn" aria-label="Create Whisper">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+    </button>
+
+    <!-- Report Reasons Modal Popup -->
+    <div id="report-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🛡️ Report Content</h3>
+                <button class="modal-close-btn" id="report-modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Why are you reporting this whisper? Please select a category below. Flagged content is sent directly to the moderation team.</p>
+                <form id="report-submit-form">
+                    <input type="hidden" id="report-target-id">
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="report-reason-select" style="display: block; margin-bottom: 8px; font-weight: 500;">Select Reason</label>
+                        <select id="report-reason-select" class="styled-select" required style="width: 100%; padding: 12px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--text-color);">
+                            <option value="" disabled selected>Select a reason...</option>
+                            <option value="Harassment">Bullying / Harassment</option>
+                            <option value="Spam">Spam / Advertising</option>
+                            <option value="NSFW">Inappropriate Content (NSFW)</option>
+                            <option value="Doxxing">Doxxing / Personal Info</option>
+                            <option value="Other">Other / Off-topic</option>
+                        </select>
+                    </div>
+                    <div class="modal-footer" style="padding: 15px 0 0 0; background: none; border-top: none; display: flex; gap: 10px;">
+                        <button type="submit" class="btn btn-danger" style="flex: 1;">Submit Report</button>
+                        <button type="button" class="btn btn-secondary" id="report-modal-cancel-btn" style="flex: 1;">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comments Modal Popup -->
+    <div id="comment-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>💬 Comments Room</h3>
+                <button class="modal-close-btn" id="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Original card wrapper -->
+                <div id="modal-original-card" class="modal-whisper-preview">
+                    <!-- Rendered dynamically -->
+                </div>
+                
+                <!-- Comment section -->
+                <div class="comments-section">
+                    <h4>Discussion Stream</h4>
+                    <div class="comment-list" id="modal-comments-list">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+            <!-- Comment submit footer -->
+            <div class="modal-footer">
+                <form id="modal-comment-form" class="modal-comment-input-form">
+                    <input type="text" id="modal-comment-input" placeholder="Write an anonymous response..." maxlength="150" required>
+                    <button type="submit" class="btn btn-primary">Reply</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Onboarding / Fake Authentication Modal Overlay -->
+    <div id="auth-modal" class="modal-overlay">
+        <div class="modal-content auth-modal-content">
+            <div class="modal-header">
+                <h3>🔑 Join Campus Whisper</h3>
+            </div>
+            <div class="modal-body auth-modal-body">
+                <p class="auth-subtitle">Set up your local student profile to write confessions, react, create polls, and track notifications. Completely saved locally.</p>
+                <form id="auth-signup-form">
+                    <div class="form-group">
+                        <label for="auth-username">Select Nickname (Display Alias)</label>
+                        <input type="text" id="auth-username" placeholder="e.g. LibraryLurker, StressedJunior" maxlength="20" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Choose Profile Avatar Preset</label>
+                        <div class="avatar-selection-grid" id="auth-avatar-grid">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Start Campus Whispering</button>
+                    <button type="button" class="btn btn-secondary btn-block" id="auth-guest-btn" style="margin-top: 10px;">Browse as Guest</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Edit Modal Popup -->
+    <div id="profile-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>👤 Edit Student Profile</h3>
+                <button class="modal-close-btn" id="profile-modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="profile-edit-form">
+                    <div class="form-group">
+                        <label for="profile-username">Modify Nickname</label>
+                        <input type="text" id="profile-username" placeholder="e.g. LibraryLurker" maxlength="20" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Modify Profile Avatar Preset</label>
+                        <div class="avatar-selection-grid" id="profile-avatar-grid">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="padding: 15px 0 0 0; background: none; border-top: none; display: flex; gap: 10px;">
+                        <button type="submit" class="btn btn-primary" style="flex: 1;">Save Profile</button>
+                        <button type="button" class="btn btn-danger" id="profile-logout-btn" style="flex: 1;">Log Out</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Footer -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Campus Whisper</span>
+            </div>
+            <p class="footer-copy">&copy; 2026 Campus Whisper Project. Built for college community engagement.</p>
+            <div class="footer-links">
+                <a href="#safety" onclick="navigateTo('safety')">Rules</a>
+                <a href="#about" onclick="navigateTo('about')">FAQ</a>
+                <a href="#settings" onclick="navigateTo('settings')">Theme Settings</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav">
+        <a href="#home" class="mobile-nav-link active" data-target="home">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Home</span>
+        </a>
+        <a href="#feed" class="mobile-nav-link" data-target="feed">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+            <span>Whispers</span>
+        </a>
+        <a href="#create" class="mobile-nav-link center-create-btn" data-target="create">
+            <div class="mobile-create-icon-wrapper">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </div>
+            <span>Create</span>
+        </a>
+        <a href="#search" class="mobile-nav-link" data-target="search">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <span>Search</span>
+        </a>
+        <a href="#admin" class="mobile-nav-link" data-target="admin" id="mobile-nav-admin-link">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span>Admin</span>
+        </a>
+    </nav>
+
+    <!-- App JavaScript Script -->
+    <script src="script.js"></script>
+</body>
+</html>
